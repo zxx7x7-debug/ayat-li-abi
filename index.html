@@ -214,6 +214,13 @@ body.friday .fri-extras{display:flex}
   .salawat .c{color:#a9d08a}
   .kahf{border-color:#4d3c20}
 }
+
+/* ===== عدد الزوار ===== */
+.ded-count{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;font-size:clamp(14px,3.5vw,15.5px);color:var(--muted)}
+.ded-count[hidden]{display:none}
+.ded-count svg{width:18px;height:18px;flex:none}
+.ded-count b{color:#c47f05;font-size:1.12em}
+@media (prefers-color-scheme:dark){.ded-count b{color:#f2b63c}}
 @media (prefers-reduced-motion:reduce){.sway,.nod,.petal,.open-btn::after{animation:none!important}.petal{display:none}}
 </style>
 </head>
@@ -307,6 +314,7 @@ body.friday .fri-extras{display:flex}
     <div class="ded-3">لا تنسوا أبي من صالح دعائكم</div>
     <button class="tb share ded-share" type="button" data-share>شارك الأجر ليصل لغيرك</button>
     <div class="share-note" id="shareNote" role="status"></div>
+    <div class="ded-count" id="dedCount" hidden><svg viewBox="-100 -100 200 200" aria-hidden="true"><use href="#sf" x="-100" y="-100" width="200" height="200"/></svg><span>عدد زوار هذه الصدقة: <b id="visN"></b></span></div>
   </footer>
 </main>
 
@@ -408,7 +416,7 @@ const stage=document.getElementById("stage"),env=document.getElementById("env");
 function openEnvelope(){
   if(busy||stage.classList.contains("revealed"))return;busy=true;
   const v=(window.sharedPick&&window.sharedPick())||(window.fridayPick&&window.fridayPick())||nextVerse();
-  stage.classList.add("opening");env.classList.add("open");
+  stage.classList.add("opening");env.classList.add("open");window.gcEvent&&window.gcEvent("open-envelope");
   setTimeout(()=>{showVerse(v);stage.classList.add("revealed");busy=false;
     const c=document.querySelector(".card-zone").getBoundingClientRect();if(c.top<0||c.top>innerHeight*.6)scrollTo({top:scrollY+c.top-20,behavior:"smooth"})},REDUCE?300:2150);
 }
@@ -455,7 +463,7 @@ sel.addEventListener("change",()=>{try{localStorage.setItem("hajar-reciter",sel.
 const SITE="https://ayat-li-abi.com";
 const SHARE_TEXT="🌻 افتح الظرف واقرأ آيتك من كتاب الله\nصدقة جارية عن روح أبي، رحمه الله\n";
 document.querySelectorAll("[data-share]").forEach(b=>b.addEventListener("click",async()=>{
-  const note=document.getElementById("shareNote");const VS=b.closest("#vcard")&&current;const U=VS?SITE+"/?a="+current[3]+"-"+current[1]:SITE;const T=VS?"🌻 آيةٌ اخترتُها لك من كتاب الله، افتح الظرف واقرأها\nصدقة جارية عن روح أبي، رحمه الله\n":SHARE_TEXT;
+  const note=document.getElementById("shareNote");const VS=b.closest("#vcard")&&current;const U=VS?SITE+"/?a="+current[3]+"-"+current[1]:SITE;const T=VS?"🌻 آيةٌ اخترتُها لك من كتاب الله، افتح الظرف واقرأها\nصدقة جارية عن روح أبي، رحمه الله\n":SHARE_TEXT;window.gcEvent&&window.gcEvent(VS?"share-verse":"share-site");
   if(navigator.share){try{await navigator.share({title:"رسالةٌ لك من كتاب الله",text:T,url:U});return}catch(e){if(e&&e.name==="AbortError")return}}
   const a=document.createElement("a");a.href="https://wa.me/?text="+encodeURIComponent(T+U);a.target="_blank";a.rel="noopener";
   document.body.appendChild(a);a.click();a.remove();
@@ -512,5 +520,21 @@ document.getElementById("copyBtn").addEventListener("click",async e=>{
   if("serviceWorker" in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("/sw.js").catch(()=>{})});
 })();
 </script>
+<script>
+(function(){
+  /* ----- عدّاد الزوار (GoatCounter) ----- */
+  const GC="https://ayat-li-abi.goatcounter.com";
+  window.gcEvent=function(name){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:name,title:name,event:true})}catch(e){}};
+  const AR=s=>String(s).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]).replace(/,/g,"٬");
+  function showCount(){
+    fetch(GC+"/counter/TOTAL.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{
+      const c=d&&String(d.count||"").trim();if(!c||c==="0")return;
+      document.getElementById("visN").textContent=AR(c);document.getElementById("dedCount").hidden=false;
+    }).catch(()=>{});
+  }
+  if(document.readyState==="complete")setTimeout(showCount,1200);else addEventListener("load",()=>setTimeout(showCount,1200));
+})();
+</script>
+<script data-goatcounter="https://ayat-li-abi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
