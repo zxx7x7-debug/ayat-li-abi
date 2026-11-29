@@ -314,7 +314,7 @@ body.friday .fri-extras{display:flex}
     <div class="ded-3">لا تنسوا أبي من صالح دعائكم</div>
     <button class="tb share ded-share" type="button" data-share>شارك الأجر ليصل لغيرك</button>
     <div class="share-note" id="shareNote" role="status"></div>
-    <div class="ded-count" id="dedCount" hidden><svg viewBox="-100 -100 200 200" aria-hidden="true"><use href="#sf" x="-100" y="-100" width="200" height="200"/></svg><span>عدد زوار هذه الصدقة: <b id="visN"></b></span></div>
+    <div class="ded-count" id="dedCount" hidden><svg viewBox="-100 -100 200 200" aria-hidden="true"><use href="#sf" x="-100" y="-100" width="200" height="200"/></svg><span>عدد زيارات هذه الصدقة: <b id="visN"></b></span></div>
   </footer>
 </main>
 
@@ -527,10 +527,8 @@ document.getElementById("copyBtn").addEventListener("click",async e=>{
   window.gcEvent=function(name){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:name,title:name,event:true})}catch(e){}};
   const AR=s=>String(s).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]).replace(/,/g,"٬");
   function showCount(){
-    const day=new Date().toISOString().slice(0,10);let seen=null;try{seen=localStorage.getItem("hajar-seen")}catch(e){}
-    fetch("https://abacus.jasoncameron.dev/"+(seen===day?"get":"hit")+"/ayat-li-abi.com/visitors",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{
-      if(!d)return;if(seen!==day){try{localStorage.setItem("hajar-seen",day)}catch(e){}}
-      const n=Number(d.value);if(!(n>0))return;
+    fetch("https://abacus.jasoncameron.dev/hit/ayat-li-abi.com/visitors",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{
+      const n=Number(d&&d.value);if(!(n>0))return;
       document.getElementById("visN").textContent=AR(n.toLocaleString("en"));document.getElementById("dedCount").hidden=false;
     }).catch(()=>{});
   }
