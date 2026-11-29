@@ -527,12 +527,14 @@ document.getElementById("copyBtn").addEventListener("click",async e=>{
   window.gcEvent=function(name){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:name,title:name,event:true})}catch(e){}};
   const AR=s=>String(s).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]).replace(/,/g,"٬");
   function showCount(){
-    fetch(GC+"/counter/TOTAL.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{
-      const c=d&&String(d.count||"").trim();if(!c||c==="0")return;
-      document.getElementById("visN").textContent=AR(c);document.getElementById("dedCount").hidden=false;
+    const day=new Date().toISOString().slice(0,10);let seen=null;try{seen=localStorage.getItem("hajar-seen")}catch(e){}
+    fetch("https://abacus.jasoncameron.dev/"+(seen===day?"get":"hit")+"/ayat-li-abi.com/visitors",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{
+      if(!d)return;if(seen!==day){try{localStorage.setItem("hajar-seen",day)}catch(e){}}
+      const n=Number(d.value);if(!(n>0))return;
+      document.getElementById("visN").textContent=AR(n.toLocaleString("en"));document.getElementById("dedCount").hidden=false;
     }).catch(()=>{});
   }
-  if(document.readyState==="complete")setTimeout(showCount,1200);else addEventListener("load",()=>setTimeout(showCount,1200));
+  if(document.readyState==="complete")setTimeout(showCount,300);else addEventListener("load",()=>setTimeout(showCount,300));
 })();
 </script>
 <script data-goatcounter="https://ayat-li-abi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
