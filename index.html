@@ -7,6 +7,12 @@
 <meta name="description" content="افتح الظرف واقرأ آيتك من كتاب الله — صدقة جارية عن روح أبي رحمه الله، إهداء: هاجر عسكر">
 <meta name="theme-color" content="#ffc531">
 <link rel="canonical" href="https://ayat-li-abi.com/">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="آيات لأبي">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAkFBMVEXtrCXrpB3qpxvvsCn/1VD//wD//1WATwvCfw7/21wAAAD+xy/6txnlmhTtpRdJKQv+00pYMw5kOxBwQxL1uCjuphntpRj+wR43HQbrphbspBjuphr+zkHspBnrqCA8IQiMVwv/1FXckRD/2Vm5eA3/2lv/32D/gAD/2FjsqSTwsivWjA7onhbonhbqoRbspSFZXrq7AAAAMHRSTlPJWw6j1AED//9cAP7//v3//P////tqUf//Eo+3/Sz///8P/yr/cA0CkJiS/5KxzzW24vAZAAAC5klEQVR42pVW54KyMBDE02ty2RS6gDTr1fd/u293Q5CzcH75AYo7ZGayRW/5n8u78iy7+PAHII/sPcrvA5QA8bJpljFAeRcgAoDscMjwFk0DoghJb5tPIcRcqXe8fXZbVBJFNwArgFmjlIeRvlI+3jylGmS2ug0Q70qpNQJwCbFWtNFtQCQopsBQIAAQjNBidhWw60r8jUNDCwjtPkKU3e4KoEPaPRn/bbj4rVijoO4MEOWr6AcJ+6HA1ybJG6+ENsMHhVI/0ao/Ts9ZT84wkT66xzC5IkSuMAZkBADL5mz5Vr+A72ysISZtoYsHxgM4RMjKf4l+PK5BtDYeYFMHWgf1xkJIOKyPj2PAKwlGNzm+raXUklbd2ie4NQa8jgCYEHhePumFjdFGI0AHUpoN9G6hU7sBUK6+vKIXDB9GIsAYExDKfEAvvPC+ViUD9rmziDYQxAfDpaFtUlmLHsA25HvaISYAeZQQIaSvgyAwgdGshEgl1icqLEspF/ydGD1LjYwwPjDEDcH8mAPychA9C3sJIiCADHhpVuFEhLNB9NNBKQdA/1kxsdJESjsRSm0fLwEt+0kQXCShGgOeHKWHuT9QqjBGkkeSAFUaOIB/fHCUYhAudQBdRRVap3SROk1rcMklyKSRrcC2vrCXqBdNIkbyhW2F9mTr6eD8/uAoFGEpIfngkt8Hd54alY2VVSVTfSU1uAEs2CabfFXK8cg/TUfJt9iNsnXL6d1XT1vjuyuEpc/tUEMYsB0XUDenAgptAYlNjTJMvRG2gEIqoHm3nCpRm2u3S5SbgLjdBMR5E+A2Exa32oy6aDOxbWSFbWS+a2SJbWTKNrJ4olXCcKEefqVV2macuWa8HjVjEpddbcbWqrN2XygCxBMD5YhKhBsoApvLUUxOoLhRi/w0svKFamYTE+g0FN/7odjwUIynxy7Wx/f+cNh/c/7fMaczGug42HHAZ3f+dehfHN/512H5cPHhD8Dk+gc74X+rubts/AAAAABJRU5ErkJggg==" sizes="48x48" type="image/png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
@@ -176,6 +182,38 @@ body.friday .fri-extras{display:flex}
 .kahf .i{flex:none;width:42px;height:42px;border-radius:50%;background:linear-gradient(#ffd85a,#f3a610);display:grid;place-items:center}
 .kahf b{display:block;font-size:17px;color:var(--brown2)}
 .kahf small{font-size:14px;color:var(--muted)}
+
+/* ===== حجم خط الآية ===== */
+.fs-ctl{position:absolute;top:16px;left:16px;z-index:3;display:flex;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:999px;overflow:hidden;box-shadow:0 2px 8px rgba(170,120,10,.10)}
+.fs-ctl button{border:0;background:none;min-width:34px;height:34px;padding:0 6px;font-family:"Amiri",serif;font-weight:700;color:var(--brown);line-height:1;display:grid;place-items:center}
+.fs-ctl button:first-child{font-size:14px}
+.fs-ctl button{gap:1px}
+.fs-ctl button:last-child{font-size:19px;border-right:1px solid var(--line)}
+.fs-ctl button:disabled{opacity:.35;cursor:default}
+.vcard.is-fri .fri-chip{margin-top:16px}
+/* ===== الوضع الليلي (يتبع إعداد الهاتف) ===== */
+@media (prefers-color-scheme:dark){
+  :root{--paper:#211a11;--brown:#ecca85;--brown2:#f7dda2;--ink:#f4e8cc;--muted:#bba275;--line:#5a4726;color-scheme:dark}
+  html,body{background:#120e09}
+  .garden{background:radial-gradient(ellipse at 50% 42%,#1f180f 0%,#17120b 58%,#0f0c07 100%)}
+  .vcard{border-color:#4d3c20;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .vcard::before{border-color:#7a5d27}
+  .vcard::after{border-color:#4a3a1f}
+  .vc-ref{background:#2c2216;border-color:#5e4a26;color:#f0cf86}
+  .tb,.rsel,.fs-ctl{background:#2a2117;color:var(--brown);border-color:#5a4726}
+  .tb:hover{background:#33281b}
+  .tb.share{background:linear-gradient(#24361a,#1d2c15);border-color:#4c6b2e;color:#bfe39a}
+  .vc-count b{color:#f2b63c}
+  .dedication{background:rgba(33,26,17,.96);border-color:#4d3c20;box-shadow:0 8px 26px rgba(0,0,0,.4)}
+  .ded-3{color:#d2b47a}
+  .letter-card{background:#fffdf7}
+  .letter-card .lc-t{color:#5b3511}
+  .letter-card .lines i{background:#f2e5c4}
+  .salawat{background:#1c2a16;border-color:#3e5a2c}
+  .salawat .h,.salawat p{color:#cfe8b8}
+  .salawat .c{color:#a9d08a}
+  .kahf{border-color:#4d3c20}
+}
 @media (prefers-reduced-motion:reduce){.sway,.nod,.petal,.open-btn::after{animation:none!important}.petal{display:none}}
 </style>
 </head>
@@ -240,6 +278,7 @@ body.friday .fri-extras{display:flex}
     <!-- بطاقة الآية -->
     <div class="card-zone" aria-live="polite">
       <article class="vcard" id="vcard">
+        <div class="fs-ctl" role="group" aria-label="حجم خط الآية"><button type="button" id="fsDown" aria-label="تصغير خط الآية">أ−</button><button type="button" id="fsUp" aria-label="تكبير خط الآية">أ+</button></div>
         <div style="text-align:center"><span class="fri-chip"><span style="color:#f1cd6b;display:flex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>آية الجمعة · سورة الكهف</span></div>
         <div class="vc-label">قال الله تعالى</div>
         <div class="orn" id="orn"></div>
@@ -359,7 +398,7 @@ function showVerse(v){
   const base=Math.max(23,Math.min(34,innerWidth*0.068));
   const f=L>600?.66:L>450?.74:L>320?.82:L>200?.9:L<60?1.12:1;
   const el=document.getElementById("vText");
-  el.style.setProperty("--vs",(base*f).toFixed(1)+"px");
+  el.dataset.vs0=(base*f).toFixed(1);el.style.setProperty("--vs",(base*f*(window.FS||1)).toFixed(1)+"px");
   el.innerHTML=`${text}&nbsp;<span class="an${n>=100?" n3":n>=10?" n2":""}" role="img" aria-label="الآية ${n}"><i>${AR(n)}</i></span>`;
   document.getElementById("vRef").textContent=`سورة ${surah} • الآية ${AR(n)}`;
 }
@@ -368,7 +407,7 @@ function showVerse(v){
 const stage=document.getElementById("stage"),env=document.getElementById("env");let busy=false;
 function openEnvelope(){
   if(busy||stage.classList.contains("revealed"))return;busy=true;
-  const v=(window.fridayPick&&window.fridayPick())||nextVerse();
+  const v=(window.sharedPick&&window.sharedPick())||(window.fridayPick&&window.fridayPick())||nextVerse();
   stage.classList.add("opening");env.classList.add("open");
   setTimeout(()=>{showVerse(v);stage.classList.add("revealed");busy=false;
     const c=document.querySelector(".card-zone").getBoundingClientRect();if(c.top<0||c.top>innerHeight*.6)scrollTo({top:scrollY+c.top-20,behavior:"smooth"})},REDUCE?300:2150);
@@ -416,11 +455,11 @@ sel.addEventListener("change",()=>{try{localStorage.setItem("hajar-reciter",sel.
 const SITE="https://ayat-li-abi.com";
 const SHARE_TEXT="🌻 افتح الظرف واقرأ آيتك من كتاب الله\nصدقة جارية عن روح أبي، رحمه الله\n";
 document.querySelectorAll("[data-share]").forEach(b=>b.addEventListener("click",async()=>{
-  const note=document.getElementById("shareNote");
-  if(navigator.share){try{await navigator.share({title:"رسالةٌ لك من كتاب الله",text:SHARE_TEXT,url:SITE});return}catch(e){if(e&&e.name==="AbortError")return}}
-  const a=document.createElement("a");a.href="https://wa.me/?text="+encodeURIComponent(SHARE_TEXT+SITE);a.target="_blank";a.rel="noopener";
+  const note=document.getElementById("shareNote");const VS=b.closest("#vcard")&&current;const U=VS?SITE+"/?a="+current[3]+"-"+current[1]:SITE;const T=VS?"🌻 آيةٌ اخترتُها لك من كتاب الله، افتح الظرف واقرأها\nصدقة جارية عن روح أبي، رحمه الله\n":SHARE_TEXT;
+  if(navigator.share){try{await navigator.share({title:"رسالةٌ لك من كتاب الله",text:T,url:U});return}catch(e){if(e&&e.name==="AbortError")return}}
+  const a=document.createElement("a");a.href="https://wa.me/?text="+encodeURIComponent(T+U);a.target="_blank";a.rel="noopener";
   document.body.appendChild(a);a.click();a.remove();
-  try{await navigator.clipboard.writeText(SHARE_TEXT+SITE);note.textContent="فُتح واتساب، ونُسخ الرابط أيضًا إن أردت لصقه في مكان آخر"}catch(e){}
+  try{await navigator.clipboard.writeText(T+U);note.textContent="فُتح واتساب، ونُسخ الرابط أيضًا إن أردت لصقه في مكان آخر"}catch(e){}
 }));
 document.getElementById("copyBtn").addEventListener("click",async e=>{
   const b=e.currentTarget;if(!current)return;const [surah,n,text]=current;
@@ -447,6 +486,30 @@ document.getElementById("copyBtn").addEventListener("click",async e=>{
     document.querySelector(".under .hint").textContent="في يوم الجمعة… آيةٌ من سورة الكهف";
     document.getElementById("seal").innerHTML=`<svg viewBox="-50 -50 100 100"><defs><radialGradient id="wxg" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#3f8a4c"/><stop offset=".6" stop-color="#2a6436"/><stop offset="1" stop-color="#173d20"/></radialGradient></defs><circle r="46" fill="url(#wxg)"/><circle r="35" fill="none" stroke="#e8c76a" stroke-opacity=".7" stroke-width="1.6"/><path d="M8,-20 A21,21 0 1,0 8,20 A16.5,16.5 0 1,1 8,-20Z" fill="#f1cd6b"/><path d="M12,-12 l2.2,5 5,2.2 -5,2.2 -2.2,5 -2.2,-5 -5,-2.2 5,-2.2z" fill="#f1cd6b"/><ellipse cx="-16" cy="-20" rx="13" ry="6" fill="#fff" opacity=".16" transform="rotate(-30 -16 -20)"/></svg>`;
   }
+})();
+</script>
+<script>
+(function(){
+  /* ----- حجم خط الآية ----- */
+  const STEPS=[.85,1,1.15,1.3,1.45];let si=1;
+  try{const s=+localStorage.getItem("hajar-fs");if(s>=0&&s<STEPS.length)si=s}catch(e){}
+  const dn=document.getElementById("fsDown"),up=document.getElementById("fsUp"),vt=document.getElementById("vText");
+  function applyFS(){window.FS=STEPS[si];dn.disabled=si===0;up.disabled=si===STEPS.length-1;
+    const b=parseFloat(vt.dataset.vs0);if(b)vt.style.setProperty("--vs",(b*window.FS).toFixed(1)+"px");
+    try{localStorage.setItem("hajar-fs",si)}catch(e){}}
+  dn.addEventListener("click",()=>{if(si>0){si--;applyFS()}});
+  up.addEventListener("click",()=>{if(si<STEPS.length-1){si++;applyFS()}});
+  applyFS();
+
+  /* ----- رابط خاص لكل آية: ?a=سورة-آية ----- */
+  const m=location.search.match(/[?&]a=(\d{1,3})-(\d{1,3})(?:&|$)/);
+  if(m){const s=+m[1],a=+m[2];const p=POOL.find(x=>x[3]===s&&x[1]===a);
+    if(p){let used=false;window.sharedPick=function(){if(used)return null;used=true;return p.slice()};
+      document.querySelector(".to").innerHTML='آيةٌ اختيرت لك<small>أرسلها إليك من يحبّ لك الخير</small>';
+      const hn=document.querySelector(".under .hint");if(hn)hn.textContent="افتح الظرف لتقرأ الآية التي اختيرت لك";}}
+
+  /* ----- تطبيق على الهاتف ----- */
+  if("serviceWorker" in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("/sw.js").catch(()=>{})});
 })();
 </script>
 </body>
