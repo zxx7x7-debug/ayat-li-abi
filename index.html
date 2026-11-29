@@ -221,32 +221,6 @@ body.friday .fri-extras{display:flex}
 .ded-count svg{width:18px;height:18px;flex:none}
 .ded-count b{color:#c47f05;font-size:1.12em}
 @media (prefers-color-scheme:dark){.ded-count b{color:#f2b63c}}
-
-/* ===== تذكير صلاة الفجر ===== */
-.fajr-btn{display:inline-flex;align-items:center;gap:7px;margin-top:8px;font-size:15px;padding:8px 18px;background:linear-gradient(#2a3557,#1c2542);border-color:#3c4b74;color:#f6dc97}
-.fajr-btn:hover{background:linear-gradient(#313d63,#212b4b)}
-.fajr-btn svg{width:17px;height:17px;flex:none}
-.fj-veil{position:fixed;inset:0;z-index:60;background:rgba(10,14,30,.45);opacity:0;transition:opacity .35s ease}
-.fj-veil.on{opacity:1}
-.fj-sheet{position:fixed;left:50%;bottom:0;z-index:61;width:min(100%,520px);max-height:92vh;overflow:auto;box-sizing:border-box;transform:translate(-50%,105%);transition:transform .45s cubic-bezier(.2,.9,.3,1);
-  background:linear-gradient(#1b2340,#141a31 60%);color:#efe3c4;border-radius:26px 26px 0 0;box-shadow:0 -14px 40px rgba(0,0,0,.35);padding:22px 22px calc(20px + env(safe-area-inset-bottom));text-align:center}
-.fj-sheet.on{transform:translate(-50%,0)}
-.fj-sheet .x{position:absolute;top:10px;left:12px;border:0;background:none;font-size:26px;line-height:1;color:#b9aa86;width:42px;height:42px}
-.fj-sheet .moon{width:54px;height:54px;margin:0 auto 4px;display:block}
-.fj-sheet .h{font-family:"Aref Ruqaa",serif;font-weight:700;font-size:clamp(23px,6.2vw,27px);color:#f6dc97}
-.fj-sheet .had{margin:6px 0 14px;font-size:clamp(17px,4.6vw,19px);line-height:1.8;color:#efe3c4}
-.fj-sheet .had small{display:block;font-size:13px;color:#a99d80}
-.fj-sheet label{display:block;font-size:15px;color:#cbbd98;margin-bottom:6px}
-.fj-row{display:flex;gap:8px;justify-content:center;align-items:stretch;flex-wrap:wrap}
-.fj-row select{flex:1 1 180px;max-width:260px;font-family:"Amiri",serif;font-size:16px;color:#f6e7bd;background:#232c4d;border:1px solid #3c4b74;border-radius:999px;padding:8px 14px}
-.fj-row button{display:inline-flex;align-items:center;gap:6px;font-family:"Amiri",serif;font-size:15px;color:#f6dc97;background:transparent;border:1px solid #3c4b74;border-radius:999px;padding:8px 14px}
-.fj-row button svg{width:16px;height:16px}
-.fj-time{margin:16px auto 0;min-height:30px;font-size:17px;color:#cbbd98}
-.fj-time b{font-size:1.35em;color:#ffd86b}
-.fj-add{margin-top:14px;border:0;border-radius:999px;min-height:52px;padding:0 26px;background:linear-gradient(#ffd85a,#f3a610);color:#3f2306;font:700 17px "Amiri",serif;box-shadow:0 8px 20px rgba(220,150,10,.3)}
-.fj-add:disabled{opacity:.5}
-.fj-note{display:block;margin-top:10px;font-size:13.5px;line-height:1.6;color:#a99d80}
-.fj-done{margin-top:10px;font-size:15px;color:#a8e08a;min-height:22px}
 @media (prefers-reduced-motion:reduce){.sway,.nod,.petal,.open-btn::after{animation:none!important}.petal{display:none}}
 </style>
 </head>
@@ -339,7 +313,6 @@ body.friday .fri-extras{display:flex}
     <div class="ded-2"><svg viewBox="-100 -100 200 200" aria-hidden="true"><use href="#sf" x="-100" y="-100" width="200" height="200"/></svg><span>إهداء:</span><b>هاجر عسكر</b></div>
     <div class="ded-3">لا تنسوا أبي من صالح دعائكم</div>
     <button class="tb share ded-share" type="button" data-share>شارك الأجر ليصل لغيرك</button>
-    <div><button class="tb fajr-btn" type="button" id="fajrBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>ذكّرني بصلاة الفجر</span></button></div>
     <div class="share-note" id="shareNote" role="status"></div>
     <div class="ded-count" id="dedCount" hidden><svg viewBox="-100 -100 200 200" aria-hidden="true"><use href="#sf" x="-100" y="-100" width="200" height="200"/></svg><span>عدد زيارات هذه الصدقة: <b id="visN"></b></span></div>
   </footer>
@@ -560,84 +533,6 @@ document.getElementById("copyBtn").addEventListener("click",async e=>{
     }).catch(()=>{});
   }
   if(document.readyState==="complete")setTimeout(showCount,300);else addEventListener("load",()=>setTimeout(showCount,300));
-})();
-</script>
-<script>
-(function(){
-  /* ----- تذكير صلاة الفجر: يُضاف إلى تقويم الهاتف لسنة كاملة حسب وقت المدينة ----- */
-  const btn=document.getElementById("fajrBtn");if(!btn)return;
-  const CO=[["العراق","Asia/Baghdad","MuslimWorldLeague"],["السعودية","Asia/Riyadh","UmmAlQura"],["الكويت","Asia/Kuwait","Kuwait"],["قطر","Asia/Qatar","Qatar"],["الإمارات","Asia/Dubai","Dubai"],["البحرين","Asia/Bahrain","MuslimWorldLeague"],["عُمان","Asia/Muscat","MuslimWorldLeague"],["اليمن","Asia/Aden","MuslimWorldLeague"],["الأردن","Asia/Amman","MuslimWorldLeague"],["سوريا","Asia/Damascus","MuslimWorldLeague"],["لبنان","Asia/Beirut","MuslimWorldLeague"],["فلسطين","Asia/Hebron","MuslimWorldLeague"],["مصر","Africa/Cairo","Egyptian"],["السودان","Africa/Khartoum","Egyptian"],["ليبيا","Africa/Tripoli","Egyptian"],["تونس","Africa/Tunis","MuslimWorldLeague"],["الجزائر","Africa/Algiers","MuslimWorldLeague"],["المغرب","Africa/Casablanca","MuslimWorldLeague"],["تركيا","Europe/Istanbul","Turkey"],["أوروبا وأمريكا",null,null]],CITIES=[["بغداد",33.3152,44.3661,0],["البصرة",30.5085,47.7804,0],["الموصل",36.335,43.1189,0],["أربيل",36.1911,44.0092,0],["النجف",32.0259,44.3462,0],["كربلاء",32.616,44.0249,0],["كركوك",35.4681,44.3922,0],["السليمانية",35.5613,45.4374,0],["الحلة",32.4637,44.4196,0],["الناصرية",31.0439,46.2575,0],["الرمادي",33.4206,43.3078,0],["الفلوجة",33.353,43.7795,0],["الديوانية",31.9929,44.9259,0],["العمارة",31.8356,47.144,0],["الكوت",32.5128,45.8182,0],["بعقوبة",33.7476,44.6439,0],["سامراء",34.1959,43.8857,0],["تكريت",34.607,43.6782,0],["دهوك",36.8679,42.9883,0],["السماوة",31.3099,45.2806,0],["مكة المكرمة",21.4225,39.8262,1],["المدينة المنورة",24.4686,39.6142,1],["الرياض",24.7136,46.6753,1],["جدة",21.4858,39.1925,1],["الدمام",26.4207,50.0888,1],["الكويت",29.3759,47.9774,2],["الدوحة",25.2854,51.531,3],["دبي",25.2048,55.2708,4],["أبوظبي",24.4539,54.3773,4],["الشارقة",25.3463,55.4209,4],["المنامة",26.2285,50.586,5],["مسقط",23.588,58.3829,6],["صنعاء",15.3694,44.191,7],["عدن",12.7855,45.0187,7],["عمّان",31.9454,35.9284,8],["دمشق",33.5138,36.2765,9],["حلب",36.2021,37.1343,9],["بيروت",33.8938,35.5018,10],["القدس",31.7683,35.2137,11],["غزة",31.5017,34.4668,11],["القاهرة",30.0444,31.2357,12],["الإسكندرية",31.2001,29.9187,12],["الخرطوم",15.5007,32.5599,13],["طرابلس",32.8872,13.1913,14],["تونس",36.8065,10.1815,15],["الجزائر",36.7538,3.0588,16],["الرباط",34.0209,-6.8416,17],["الدار البيضاء",33.5731,-7.5898,17],["إسطنبول",41.0082,28.9784,18],["لندن",51.5074,-0.1278,19,"Europe/London","MoonsightingCommittee"],["برلين",52.52,13.405,19,"Europe/Berlin","MuslimWorldLeague"],["نيويورك",40.7128,-74.006,19,"America/New_York","NorthAmerica"]].map(c=>[c[0],c[1],c[2],c[4]||CO[c[3]][1],c[5]||CO[c[3]][2],c[3]]);
-  const TEST=/[?&]fajrtest\b/.test(location.search);
-  const TZM={"Asia/Riyadh":"UmmAlQura","Africa/Cairo":"Egyptian","Africa/Khartoum":"Egyptian","Africa/Tripoli":"Egyptian","Asia/Kuwait":"Kuwait","Asia/Qatar":"Qatar","Asia/Dubai":"Dubai","Europe/Istanbul":"Turkey","Asia/Tehran":"Tehran","Asia/Karachi":"Karachi","Asia/Kolkata":"Karachi","Asia/Dhaka":"Karachi","Asia/Singapore":"Singapore","Asia/Kuala_Lumpur":"Singapore","Asia/Jakarta":"Singapore","Europe/London":"MoonsightingCommittee"};
-  const AR=s=>String(s).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
-  const PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>';
-  const MOONB='<svg class="moon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#232c4d"/><path d="M38 14a19 19 0 1 0 12 30 15 15 0 0 1-12-30z" fill="#ffd86b"/><path d="M44 18l1.6 3.6 3.6 1.6-3.6 1.6L44 28.4l-1.6-3.6-3.6-1.6 3.6-1.6z" fill="#ffd86b"/></svg>';
-  let lib=null,loc=null,veil=null,sheet=null;
-  function loadLib(){if(lib)return lib;lib=new Promise((res,rej)=>{if(window.adhan)return res(window.adhan);const s=document.createElement("script");
-    s.src="https://cdn.jsdelivr.net/npm/adhan@4.4.6/lib/bundles/adhan.umd.min.js";s.onload=()=>window.adhan?res(window.adhan):rej();s.onerror=()=>{lib=null;rej()};document.head.appendChild(s)});return lib}
-  function fajrAt(A,l,date){const c=new A.Coordinates(l.lat,l.lng);const p=(A.CalculationMethod[l.method]||A.CalculationMethod.MuslimWorldLeague)();
-    try{p.highLatitudeRule=A.HighLatitudeRule.recommended(c)}catch(e){}return new A.PrayerTimes(c,date,p).fajr}
-  function fmt(d,tz){try{return AR(d.toLocaleTimeString("ar-u-nu-latn",{hour:"numeric",minute:"2-digit",timeZone:tz||undefined}))}catch(e){return AR(d.toLocaleTimeString("ar-u-nu-latn",{hour:"numeric",minute:"2-digit"}))}}
-  function fromIdx(i){const c=CITIES[i];return {name:c[0],lat:c[1],lng:c[2],tz:c[3],method:c[4],idx:i}}
-  function guess(){let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
-    try{const s=JSON.parse(localStorage.getItem("hajar-fajr")||"null");if(s&&s.lat!=null)return s}catch(e){}
-    const i=CITIES.findIndex(c=>c[3]===tz);return fromIdx(i>=0?i:0)}
-  async function update(){const t=sheet.querySelector("#fjTime"),add=sheet.querySelector("#fjAdd");add.disabled=true;t.textContent="… جارٍ حساب وقت الفجر";
-    try{const A=await loadLib();const d=new Date();d.setDate(d.getDate()+1);const f=fajrAt(A,loc,d);
-      t.innerHTML=`فجر الغد في ${loc.name}: <b>${fmt(f,loc.tz)}</b>`+(TEST?'<br><small>وضع التجربة: سيُضاف تذكير واحد فقط بعد دقيقتين</small>':'');add.disabled=false}
-    catch(e){t.textContent="تعذّر حساب الوقت، تأكد من اتصالك بالإنترنت ثم حاول مرة أخرى"}}
-  const esc=s=>s.replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
-  const z=d=>d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
-  function fold(line){const enc=new TextEncoder();let out="",cur="",n=0;for(const ch of line){const b=enc.encode(ch).length;if(n+b>73){out+=cur+"\r\n ";cur="";n=1}cur+=ch;n+=b}return out+cur}
-  async function makeICS(){const A=await loadLib();const now=new Date(),stamp=z(now);const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//ayat-li-abi.com//fajr//AR","CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:"+esc("تذكير الفجر — آيات لأبي")];
-    const desc=esc("«مَن صَلَّى الصُّبحَ فهو في ذِمَّةِ اللهِ» رواه مسلم\nلا تنسوا أبي من صالح دعائكم\nhttps://ayat-li-abi.com");
-    const tag=Math.round(loc.lat*100)+"_"+Math.round(loc.lng*100);
-    if(TEST){const f=new Date(Math.ceil((Date.now()+120000)/60000)*60000),e=new Date(f.getTime()+15*60000);
-      L.push("BEGIN:VEVENT","UID:fajr-test-"+f.getTime()+"@ayat-li-abi.com","DTSTAMP:"+stamp,"DTSTART:"+z(f),"DTEND:"+z(e),"SUMMARY:"+esc("🌙 تجربة تذكير الفجر — آيات لأبي"),"DESCRIPTION:"+desc,"URL:https://ayat-li-abi.com",
-        "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+esc("تجربة تذكير الفجر"),"TRIGGER:PT0S","END:VALARM","END:VEVENT","END:VCALENDAR");return L.map(fold).join("\r\n")+"\r\n"}
-    for(let k=0;k<365;k++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+k,12);const f=fajrAt(A,loc,d);if(!f||isNaN(f))continue;if(f<now)continue;
-      const e=new Date(f.getTime()+15*60000);const ds=d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
-      L.push("BEGIN:VEVENT","UID:fajr-"+ds+"-"+tag+"@ayat-li-abi.com","DTSTAMP:"+stamp,"DTSTART:"+z(f),"DTEND:"+z(e),
-        "SUMMARY:"+esc(k===364?"🌙 صلاة الفجر — آخر تذكير، أضِفه من جديد من ayat-li-abi.com":"🌙 حان وقت صلاة الفجر"),"DESCRIPTION:"+desc,"URL:https://ayat-li-abi.com","TRANSP:TRANSPARENT",
-        "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+esc("صلاة الفجر"),"TRIGGER:PT0S","END:VALARM","END:VEVENT")}
-    L.push("END:VCALENDAR");return L.map(fold).join("\r\n")+"\r\n"}
-  async function addToCalendar(){const add=sheet.querySelector("#fjAdd"),done=sheet.querySelector("#fjDone");add.disabled=true;
-    try{const ics=await makeICS();try{localStorage.setItem("hajar-fajr",JSON.stringify(loc))}catch(e){}
-      window.gcEvent&&window.gcEvent("fajr-reminder");
-      const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-      if(iOS){location.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(ics)}
-      else{const u=URL.createObjectURL(new Blob([ics],{type:"text/calendar;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download="fajr-ayat-li-abi.ics";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
-      done.textContent="تم تجهيز التذكير ✓ وافق على إضافته إلى التقويم في هاتفك";}
-    catch(e){done.textContent="تعذّر تجهيز التذكير، حاول مرة أخرى"}add.disabled=false}
-  function close(){if(!sheet)return;const v=veil,s=sheet;veil=sheet=null;v.classList.remove("on");s.classList.remove("on");setTimeout(()=>{v.remove();s.remove()},460)}
-  btn.addEventListener("click",()=>{
-    if(sheet)return;loc=guess();loadLib().catch(()=>{});
-    veil=document.createElement("div");veil.className="fj-veil";
-    sheet=document.createElement("div");sheet.className="fj-sheet";sheet.setAttribute("role","dialog");sheet.setAttribute("aria-label","تذكير صلاة الفجر");
-    sheet.innerHTML=`<button class="x" type="button" aria-label="إغلاق">×</button>${MOONB}<div class="h">تذكير صلاة الفجر</div>
-      <p class="had">«مَن صَلَّى الصُّبحَ فهو في ذِمَّةِ اللهِ»<small>رواه مسلم</small></p>
-      <label for="fjCity">مدينتك</label>
-      <div class="fj-row"><select id="fjCity"></select><button type="button" id="fjLoc">${PIN}<span>موقعي</span></button></div>
-      <div class="fj-time" id="fjTime" aria-live="polite"></div>
-      <button class="fj-add" type="button" id="fjAdd" disabled>أضف التذكير إلى تقويم هاتفي</button>
-      <small class="fj-note">يصلك تنبيه كل يوم عند أذان الفجر حسب وقت مدينتك، لمدة سنة كاملة، حتى لو لم تفتح الموقع.</small>
-      <div class="fj-done" id="fjDone" aria-live="polite"></div>`;
-    document.body.append(veil,sheet);
-    const sel=sheet.querySelector("#fjCity");
-    CO.forEach((c,ci)=>{const g=document.createElement("optgroup");g.label=c[0];CITIES.forEach((x,i)=>{if(x[5]===ci){const o=document.createElement("option");o.value=String(i);o.textContent=x[0];g.appendChild(o)}});sel.appendChild(g)});
-    if(loc.idx!=null)sel.value=String(loc.idx);else{const o=document.createElement("option");o.value="me";o.textContent=loc.name;sel.prepend(o);sel.value="me"}
-    sel.addEventListener("change",()=>{if(sel.value==="me")return;loc=fromIdx(+sel.value);sheet.querySelector("#fjDone").textContent="";update()});
-    sheet.querySelector("#fjLoc").addEventListener("click",()=>{if(!navigator.geolocation)return;const t=sheet.querySelector("#fjTime");t.textContent="… جارٍ تحديد موقعك";
-      navigator.geolocation.getCurrentPosition(p=>{let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
-        const m=(CITIES.find(c=>c[3]===tz)||[])[4]||TZM[tz]||"MuslimWorldLeague";
-        loc={name:"موقعك الحالي",lat:+p.coords.latitude.toFixed(4),lng:+p.coords.longitude.toFixed(4),tz:tz,method:m,idx:null};
-        let o=sel.querySelector('option[value="me"]');if(!o){o=document.createElement("option");o.value="me";sel.prepend(o)}o.textContent="موقعك الحالي";sel.value="me";update()},
-        ()=>{t.textContent="لم نتمكن من معرفة موقعك، اختر مدينتك من القائمة";},{timeout:10000,maximumAge:600000})});
-    sheet.querySelector("#fjAdd").addEventListener("click",addToCalendar);
-    veil.addEventListener("click",close);sheet.querySelector(".x").addEventListener("click",close);
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{veil&&veil.classList.add("on");sheet&&sheet.classList.add("on")}));
-    update();
-  });
 })();
 </script>
 <script data-goatcounter="https://ayat-li-abi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
